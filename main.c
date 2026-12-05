@@ -25,7 +25,22 @@ void add(Node **head, int value) {
     return;
 }
 
+int remove_node(Node **head){
+    if(*head == NULL){
+        return 0;
+    }
+    int value = (*head) -> value;
+    Node *p = *head;
+    *head = (*head) -> next;
+    free(p);
+    return value;
+}
+
 void print_list(Node **head){
+    if(*head == NULL){
+        printf("[]");
+        return;
+    } 
     Node *p = *head;
     printf("[");
     while(p -> next != NULL){
@@ -43,10 +58,10 @@ int main (){
     Node *head = malloc(sizeof(*head));
     head -> value = 1;
     head -> next = NULL;
-    Node *second = malloc(sizeof(*second));
-    second -> value = 2;
-    second -> next = NULL;
-    head -> next = second;
+    add(&head, 2);
+    add(&head, 3);
+    int value = remove_node(&head);
+    printf("removed: %d\n", value);
     print_list(&head);
     return 0;
 }
