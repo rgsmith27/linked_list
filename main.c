@@ -6,7 +6,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 
-void add(Node **head, int value) {
+void add_node(Node **head, int value) {
     Node *new = malloc(sizeof(*new));
     new -> value = value;
     new -> next = NULL;
@@ -58,8 +58,8 @@ int main (){
     Node *head = malloc(sizeof(*head));
     head -> value = 1;
     head -> next = NULL;
-    add(&head, 2);
-    add(&head, 3);
+    add_node(&head, 2);
+    add_node(&head, 3);
     int value = remove_node(&head);
     printf("removed: %d\n", value);
     print_list(&head);
